@@ -34,6 +34,11 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE)
+    # Read back and verify byte-for-byte: the file must hold exactly LINE.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != LINE:
+        raise SystemExit("entry.txt read-back mismatch")
     return 0
 
 
